@@ -3,94 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Foodsafe AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>Auth Page</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
     body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a7f3d0, #d1fae5);
       display: flex;
+      justify-content: center;
+      align-items: center;
       height: 100vh;
-      background: linear-gradient(135deg, #f8f9fa, #e6f0ff);
-      overflow: hidden;
+      margin: 0;
     }
-
-    /* Left side (form) */
-    .left {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px;
-    }
-
-    .form-container {
-      max-width: 380px;
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       width: 100%;
-      background: #fff;
-      padding: 40px;
-      border-radius: 16px;
-      box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
-      animation: fadeIn 1s ease-in-out;
+      max-width: 400px;
     }
-
-    .logo {
-      font-weight: 600;
-      font-size: 24px;
-      margin-bottom: 20px;
-      color: #2a2a2a;
+    h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0;
+      color: black;
     }
-
+    h1 .highlight {
+      color: #047857;
+    }
     h2 {
-      font-size: 26px;
-      margin-bottom: 8px;
-      color: #1d1d1d;
+      text-align: center;
+      color: #047857;
+      margin-bottom: 1rem;
     }
-
-    p {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 25px;
+    .center-text {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #555;
     }
-
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+    }
+    .form-group input:focus {
+      border-color: #047857;
+    }
+    .btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: #047857;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background: #065f46;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .toggle-link a {
+      color: #047857;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    /* Google Button */
     .google-btn {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #ddd;
-      padding: 12px;
-      border-radius: 8px;
       cursor: pointer;
-      margin-bottom: 20px;
-      background: #fff;
-      font-size: 14px;
-      transition: all 0.3s ease;
+      background: white;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 1rem;
     }
-
-    .google-btn:hover {
-      background: #f7f7f7;
-      box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
-    }
-
     .google-btn img {
-      width: 18px;
-      margin-right: 10px;
+      width: 20px;
+      margin-right: 8px;
     }
-
     .divider {
       text-align: center;
-      margin: 20px 0;
-      font-size: 12px;
-      color: #888;
+      margin: 1rem 0;
       position: relative;
+      font-size: 0.9rem;
+      color: #888;
     }
-
-    .divider::before, .divider::after {
+    .divider:before,
+    .divider:after {
       content: "";
       position: absolute;
       top: 50%;
@@ -98,154 +123,149 @@
       height: 1px;
       background: #ddd;
     }
-    .divider::before { left: 0; }
-    .divider::after { right: 0; }
-
-    input[type="email"], input[type="password"] {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      transition: border 0.3s ease;
+    .divider:before {
+      left: 0;
     }
-
-    input:focus {
-      border-color: #0073e6;
-      outline: none;
-      box-shadow: 0 0 6px rgba(0,115,230,0.2);
-    }
-
-    .options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      font-size: 12px;
-    }
-
-    .options a {
-      color: #0073e6;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .options a:hover {
-      color: #005bb5;
-      text-decoration: underline;
-    }
-
-    button.signin {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(90deg, #0073e6, #005bb5);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 600;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    button.signin:hover {
-      transform: translateY(-2px);
-      box-shadow: 0px 6px 18px rgba(0,115,230,0.3);
-    }
-
-    .signup {
-      font-size: 13px;
-      text-align: center;
-      margin-top: 15px;
-    }
-
-    .signup a {
-      color: #0073e6;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .signup a:hover {
-      text-decoration: underline;
-    }
-
-    /* Right side (image) */
-    .right {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .right img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .right::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.3); /* dark overlay */
-    }
-
-    /* Fade animation */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .right {
-        display: none;
-      }
-      .form-container {
-        box-shadow: none;
-      }
+    .divider:after {
+      right: 0;
     }
   </style>
 </head>
 <body>
-  <!-- Left side -->
-  <div class="left">
-    <div class="form-container">
-      <div class="logo">Foodsafe <span style="color:#0073e6">AI</span></div>
-      <h2>Welcome back 👋</h2>
-      <p>Please enter your details</p>
+  <div class="container">
 
-      <div class="google-btn">
-        <img src="Google_icon.png" alt="Google logo">
+    <!-- Sign Up Form -->
+    <div id="signupForm">
+      <!-- Header -->
+      <div class="header">
+        <h1>Foodsafe <span class="highlight">AI</span></h1>
+        <!-- Create an Account Title -->
+        <h2 style="color:#047857; text-align:center;">Create an Account</h2>
+        <p class="center-text">Please enter your details</p>
+      </div>
+
+      <form onsubmit="return validateSignup()">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" name="password" required>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required>
+        </div>
+        <button type="submit" class="btn">Sign Up</button>
+      </form>
+      <div class="toggle-link">
+        Already have an account? <a onclick="showLogin()">Log in</a>
+      </div>
+    </div>
+
+    <!-- Log In Form -->
+    <div id="loginForm" class="hidden">
+      <!-- Header -->
+      <div class="header">
+        <h1 style="text-align:center;">Foodsafe <span class="highlight">AI</span></h1>
+      </div>
+
+      <!-- Log In Title -->
+      <h2 style="text-align:center;">Log In</h2>
+
+      <!-- Google Sign In Button -->
+      <div class="google-btn" onclick="googleSignIn()">
+        <img src="Google_icon.png" alt="Google Logo">
         Sign in with Google
       </div>
 
       <div class="divider">or</div>
 
-      <form>
-        <input type="email" placeholder="Email address" required>
-        <input type="password" placeholder="Password" required>
-
-        <div class="options">
-          <label><input type="checkbox"> Remember me</label>
-          <a href="#">Forgot password?</a>
+      <form onsubmit="return validateLogin()">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" name="email" required>
         </div>
-
-        <button type="submit" class="signin">Sign in</button>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" required>
+        </div>
+        <button type="submit" class="btn">Log In</button>
       </form>
-
-      <div class="signup">
-        Don’t have an account? <a href="#">Sign up</a>
+      <div class="toggle-link">
+        Don’t have an account? <a onclick="showSignup()">Sign up</a>
       </div>
     </div>
   </div>
 
-  <!-- Right side with image -->
-  <div class="right">
-    <img src="Image.jpg" alt="Food Allergy Prediction">
-  </div>
+  <!-- Firebase + JS -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC6k5Kqj257puqQ6UZnxPYnSmR1Rohs3xA",
+      authDomain: "foodsafe-ai-18b07.firebaseapp.com",
+      projectId: "foodsafe-ai-18b07",
+      storageBucket: "foodsafe-ai-18b07.appspot.com",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abc123xyz456"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    function googleSignIn() {
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          const user = result.user;
+          alert(`Welcome ${user.displayName}!`);
+        })
+        .catch((error) => {
+          console.error(error);
+          alert("Google Sign-In failed!");
+        });
+    }
+
+    window.googleSignIn = googleSignIn;
+
+    // Show / Hide Forms
+    window.showLogin = function() {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+    }
+    window.showSignup = function() {
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("signupForm").classList.remove("hidden");
+    }
+
+    // Validations
+    window.validateSignup = function() {
+      const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+      }
+      alert("Account created successfully!");
+      return true;
+    }
+    window.validateLogin = function() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      if (!email || !password) {
+        alert("Please enter both email and password.");
+        return false;
+      }
+      alert("Logged in successfully!");
+      return true;
+    }
+  </script>
 </body>
 </html>
